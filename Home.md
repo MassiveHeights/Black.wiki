@@ -1,6 +1,6 @@
 Welcome to the Black wiki!
 
-First Steps
+[Learning Black](https://github.com/MassiveHeights/Black/wiki/Learning-Black)
 Examples
 Documentation
 Game Templates
