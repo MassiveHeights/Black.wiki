@@ -1,4 +1,3 @@
-# Learning Black
 ## Introduction
 
 ## Installing
