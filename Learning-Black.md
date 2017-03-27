@@ -152,28 +152,36 @@ Components communicate with each-other and another systems through message passi
 The message passing mechanism needs a recipient for every sent message. To send messages to each other you need any of two components in your app or game.
 
 ```javascript
-onAdded() {
-  var someGameObject_1 = new GameObject();
-  someGameObject_1.name = 'someGameObject_1';
+class MyGame extends GameObject {
+  constructor() {
+    super();
 
-  var someGameObject_2 = new GameObject();
-  someGameObject_2.name = 'someGameObject_2';
+    this.name = 'root';
+  }
 
-  this.addChild(someGameObject_1);
-  this.addChild(someGameObject_2);
+  onAdded() {
+    var someGameObject_1 = new GameObject();
+    someGameObject_1.name = 'someGameObject_1';
+    this.addChild(someGameObject_1);
 
-  this.on('noop', this.onNoop, undefined);
-  someGameObject_1.on('noop', this.onNoop, this);
-  someGameObject_2.on('noop', this.onNoop, this);
+    var someGameObject_2 = new GameObject();
+    someGameObject_2.name = 'someGameObject_2';
+    someGameObject_1.addChild(someGameObject_2);
 
-  let startTime = new Date().getTime();
+    this.on('noop', this.onNoop, undefined);
+    someGameObject_1.on('noop', this.onNoop, this);
 
-  someGameObject_2.sendMessage('noop', 'Hey!');
+    someGameObject_1.sendMessage('~noop', 'Hey!');
+  }
 
   onNoop(msg, text) {
-    console.log('message received:', text);
+    console.log('message received:', text, 'sender: ', msg.sender.name, 'receiver: ', msg.target.name);
   }
 }
+
+// Create and start engine
+var black = new Black('container', MyGame, 'canvas');
+black.start();
 ```
 Look at the Message passing documentation for more detail instruction of how message passing works.
 
@@ -199,11 +207,12 @@ Input binding files define how the game should interpret a hardware input (mouse
 
 ```javascript
 createSrite(){
-var rect = new Sprite('rect');
-rect.on('pointerUp', this.onUp, this);
+  var rect = new Sprite('rect');
+  rect.addComponent(new InputComponent());
+  rect.on('pointerUp', this.onUp, this);
 }
 onUp() {
-  console.log('up');
+ console.log('up');
 }
 ```
 ## Math Helpers
