@@ -4,37 +4,26 @@
 
 ## Introduction
 
-Welcome to Black Engine.
-
+Welcome to the Black Engine.
 Black Engine is a highly optimized 2D framework for desktop, mobile games and applications.
-
-This introduction covers the core concepts of Black Engine and is intended to give an overview to the scripts and the most important features. All descriptions are quite brief but there are links to more thorough documentation.
-
-Black Engine is designed with a clear philosophy of simplicity. It is a turn-key production platform, but Black Engine does not try to provide all-encompassing solutions for everything. Instead, we believe the job of Black is to empower you, the game creator, with simple, strong tools that allows you to realize your unique vision.
-descriptions
-
-If you are an experienced developer, Black Engine core concepts may be pretty straightforward to understand, but please take the time to read this overview carefully — ​some of our concepts are, even though simple, different from what you might initially expect.
-
-Thank you for choosing our engine. Good luck!
-☻ Massive Heights team.
+This introduction covers the core concepts of the Black Engine and intended to give an overview to the scripts and the most important features of it. All of the descriptions are quite brief but you can find the links for more detail documentation below.
+Black Engine was designed on a clear philosophy of simplicity. In spite of fact that this is a turn-key production platform, Black Engine does not try to provide all-encompassing solutions for everything. Vice versa, we believe that the main task of Black is empowering you, as a game creator, with simple but strong tools which will allow you realize your personal unique vision.
+If you are an experienced developer Black Engine core concepts will be quite easy for understanding, but we strongly recommend you to take a minute and read this overview carefully because despite the simplicity of some of our conceptions, they can differ from what you might expect initially.
+Thank you for choosing our engine. Good luck! ☻ Massive Heights team.
 
 ## Installing
-Before you start writing any code, create a folder for your project, and launch a webserver in the project's root directory. If you aren't running a webserver, Black won't work.
-Next, you need to install Black. There are two ways to do it: the simple way, with Git or with Gulp and Node.
+Before you starting to write any code, create a folder for your project, and launch a webserver in the project's root directory. If you aren't running a webserver, Black won't work. The next step is installing Black and there are two ways to do it. The simple one is to do it with Git or with Gulp and Node.
 
-Installing Black simple way
+Installing Black in a simple way:
 
-The version used for this introduction is v1.0.0 and you can find black-es5.js file on Black release page for v1.0.0. Or you can get the latest version from [Black main release page](https://github.com/MassiveHeights/Black).
-
-This one file is all you need to use Black. You can ignore all the other files in the repository: you don't need them.
-
-Next, create a basic HTML page, and use a
+The version used for this introduction is v1.0.0, you can find black-es5.js file on Black release page for v1.0.0. Or you can get the latest version from Black main release page.
+This file is all you need to use Black. You can freely ignore another files in the repository.
+Then create a basic HTML page, and use a
 
  ```html
    <script src=""></script>
  ```
-
- tag to link the black-es5.js file that you've just downloaded. The script tag's src should be relative to your root directory where your webserver is running. Your script tag might look something like this:
+tag to link the black-es5.js file that you have just downloaded. The script tag's src should be relative to your root directory where your webserver is running. Your script tag might look something like this:
 
 ```html
   <script src="black-es5.js"></script>
@@ -72,32 +61,26 @@ class MyGame extends GameObject {
 var black = new Black('container', MyGame, 'canvas');
 black.start()
 ```
-Now you can start working with Black!
+So, now you can start working with Black!
 
 #### Installing Black with GIT
 
 ## Loading assets
 
 #### Load image
-
-Before you can make a sprite display an image, you need to convert an ordinary image file into a  texture. To keep everything working fast and efficiently under the hood, Black uses a assets manager to store and reference all the textures your sprites will need.
-
-First step :
-
+Before you show up a sprite you need to convert an image file into a texture. To keep everything working effectively and fast Black uses an assets manager which is store and reference on all the textures your sprites need.
+Step one:
 Declare AssetManager and path to your assets.
 
 ```javascript
    var assets = AssetManager.default;
    assets.defaultPath = '/examples/assets/';
 ```
-Second step :
-Now we must specify the texture .
-
+Step two: Now we should specify the texture.
 ```javascript
   assets.enqueueImage('rect', 'rect.png');
 ```
-Third  step :
-Load all textures in AssetManager
+Step three: Load all textures in AssetManager
 ```javascript
   this.assets.on('complete', this.onAssetsLoaddedCallback, this);
   assets.loadQueue();
@@ -106,15 +89,15 @@ Load all textures in AssetManager
     // All assets are ready to use
   }
 ```
-  Congratulations you load image in assets manager;  
+Congratulations you’ve loaded the image in assets manager;
 
 #### Load Sound
- We must specify the Sound .
+We should specify the sound .
 
 ```javascript
   assets.enqueueSound('mainTheme', '/mainTheme.ogg');
 ```
-  Congratulations you load JSON in assets manager;  
+  Congratulations you load sound in assets manager;  
 
 #### Load JSON
  We must specify the JSON .
@@ -122,7 +105,7 @@ Load all textures in AssetManager
 ```javascript
   assets.enqueueJson('TypeJson', '/type.json');
 ```
-  Congratulations you load JSON in assets manager;  
+Congratulations you’ve loaded JSON in assets manager;
 
 ## Creating and displaying a Sprite
 ```javascript
@@ -137,22 +120,21 @@ this.addChild(this); // Add sprite to the scene
     this.sprite.rotation = Math.PI; // set rootation in radians
 ```
 #### Opacity sprite
-If  want change the transparency sprite, you must use property `alpha`,
- opacity sprite edited in the interval from 0 to 1;
+If you want to change the transparency of sprite, you need to use property alpha, the opacity of sprite can be changed in the interval from 0 to 1
 
 ```javascript
 this.sprite.alpha = 0.4; // 40%
 ```
 ## Game Objects
-Game objects are simple objects, are usually equipped with visual or audible representation. They can also be equipped with  through script components. Game objects are thus a separate thing from sprites, or sounds in that they are containers for these different type of components.
+Game objects are simple objects. They usually equipped with visual or audible representation. Also they can be equipped with script components. Thus, game objects are differ from sprites or sounds because they are containers for these different types of components.
 
 ```javascript
   var someGameObject = new GameObject(); // declared new Game Object
 ```
-See the Game objects documentation for more information.
+Look at the Game objects documentation for more information.
 
 ## Components
-Component based engine design was originally pioneered in order to avoid annoying class hierarchies that inheritance introduces. The idea is to package all functionality of game objects into separate objects. A single game object is just a collection of the components, as so the components of a game object define it’s behavior, appearance and functionality.
+Component based engine design was originally pioneered in order to avoid annoying class hierarchies which introduces inheritance. The idea is in packaging the functionality of game objects into separate objects. A single game object it's just a set of components. The components of a game object define it’s behavior, appearance and functionality.
 
 ```javascript
 this.view = new GameObject();
@@ -166,94 +148,37 @@ this.view.addChild(this.sprite);
 this.view.addComponent(new FPSComponent());
 ```
 ## Message Passing
-
-Components communicate with each other and other systems through message passing. Components also respond to a set of predefined messages that alter them or trigger specific actions. You send messages to hide graphics, play sounds or nudge physics objects. The engine also uses messages to notify components of events, for instance when physics shapes collide.
-
-The message passing mechanism needs a recipient for each sent message, any two components in your app or game to send messages to each other.
+Components communicate with each-other and another systems through message passing. Also, components respond to a set of predefined messages which change them or trigger specific actions. You can send messages to hide graphics, play sounds or nudge physics objects. Moreover, the engine uses messages to notify components of events, for example when physics shapes collide.
+The message passing mechanism needs a recipient for every sent message. To send messages to each other you need any of two components in your app or game.
 
 ```javascript
 onAdded() {
-  var s1 = new GameObject();
-  s1.name = 's1';
+  var someGameObject_1 = new GameObject();
+  someGameObject_1.name = 'someGameObject_1';
 
-  var s2 = new GameObject();
-  s2.name = 's2';
+  var someGameObject_2 = new GameObject();
+  someGameObject_2.name = 'someGameObject_2';
 
-  var s3 = new GameObject();
-  s3.name = 's3';
-
-  var s31 = new GameObject();
-  s31.name = 's31';
-
-  this.addChild(s1);
-  this.addChild(s2);
-  this.addChild(s3);
-
-  s3.addChild(s31);
+  this.addChild(someGameObject_1);
+  this.addChild(someGameObject_2);
 
   this.on('noop', this.onNoop, undefined);
-  s1.on('noop', this.onNoop, this);
-  s2.on('noop', this.onNoop, this);
-  s3.on('noop', this.onNoop, this);
-  s31.on('noop', this.onNoop, this);
+  someGameObject_1.on('noop', this.onNoop, this);
+  someGameObject_2.on('noop', this.onNoop, this);
 
   let startTime = new Date().getTime();
 
-  s31.sendMessage('noop', 'Hey!');
+  someGameObject_2.sendMessage('noop', 'Hey!');
 
-  this.wait(1);
-
-  this.co(function*() {
-    console.log('a');
-    yield this.wait(0.1);
-
-    console.log('b');
-    yield this.wait(0.5);
-
-    console.log('done');
-  });
-
-  this.co(this.gen);
-}
-
-*gen(){
-  console.log('a');
-  yield this.wait(3);
-
-  console.log('b');
-  yield this.wait(0.5);
-
-  console.log('done');
-}
-
-co(gen, ctx = null) {
-  var iter = gen.apply(ctx == null ? this : ctx);
-
-  function step(it) {
-    if (it.done)
-      return;
-
-    if (typeof it.value === 'function')
-      it.value(x => step(iter.next(x)));
-    else
-      step(iter.next(it.value));
+  onNoop(msg, text) {
+    console.log('message received:', text);
   }
-
-  step(iter.next());
-  console.log(iter);
-  return iter;
-}
-wait(seconds = 1) {
-  return cb => setTimeout(cb.bind(this, seconds * 1000), seconds * 1000);
-}
-onNoop(msg, text) {
-  console.log('message received:', text);
 }
 ```
-See the Message passing documentation for an in depth explanation of how message passing works.
+Look at the Message passing documentation for more detail instruction of how message passing works.
 
 ## Texture Atlases
-An atlas is a set of separate images that are compiled into a larger sheet for performance and memory reasons. You can store still images or flip-book animated series of images. Atlases are used by Sprite and emmiter components to share graphics resources. See the Atlas documentation for more information.
+The atlas is a set of separate images which are compiled into a larger sheet to increase the productivity and memory. You can keep fixed images or flip-book animated series of them. Atlases are used by Sprite and emmiter components for sharing graphics resources. Look at the Atlas documentation for more information
 
 ### Load Atlass
 
@@ -270,9 +195,9 @@ An atlas is a set of separate images that are compiled into a larger sheet for p
    }
 ```
 ## Input
-Input binding files define how the game should interpret hardware input (mouse, keyboard, and  touchscreen). The file bind hardware input to high level input actions like "fire" and "move". In script components that listens to input you are then able to script the actions the game or app should take given certain input. See the Input documentation for details.
-```javascript
+Input binding files define how the game should interpret a hardware input (mouse, keyboard and touchscreen). The file binds the hardware input with high level input actions like "fire" and "move". In script components that listen to input you can script the actions, which the game or app should take in case of a certain input. You can look at the Input documentation for details.
 
+```javascript
 createSrite(){
 var rect = new Sprite('rect');
 rect.on('pointerUp', this.onUp, this);
@@ -282,8 +207,7 @@ onUp() {
 }
 ```
 ## Math Helpers
-Black Engine implements all basic mathematical methods such as:
-random between, clamp, lerp, PI, DEG2RAD and etc.
+Black Engine implements all of the basic mathematical methods such as: random between, clamp, lerp, PI, DEG2RAD and etc.
 
 ```javascript
   var a = 5, b = 1, t = 20;
@@ -302,7 +226,7 @@ var randomNumber = Math.randomBetween(min,max);
 See the Math documentation for details.
 
 ## Particle System
-Emmiter are very useful for creating nice visual effects, particularly in games. you can use them to create snow, rain or falling leaves. Black Engine contains a powerful particle effects that allows you to build and tweak effects while you run them real time in your game. Emmiter documentation gives you the details on how that works.
+Emmiter is very useful for creating pleasant visual effects, particularly in games. You can use them to create snow, rain or falling leaves. Black Engine contains a powerful particle effect that allows you to build and tweak the effects while you run them in real time in your game. Emmiter documentation can give you the details on how it works.
 
 ```javascript
 class MyGame extends GameObject {
@@ -362,7 +286,7 @@ class MyGame extends GameObject {
 }
 ```
 ## Tweening
-A tween  is a concept that allows you to change the values of the properties of an object in a smooth way. You just tell it which properties you want to change, which final values should they have when the tween finishes running, and how long should this take, and the tweening engine will take care of finding the intermediate values from the starting to the ending point.
+A tween is a concept which allows you to change the values of the properties of an object in a smooth way. You should just tell it which properties you want to change and which final values they should have when the tween will finish running, and how long should this take, and the tweening engine will take care of finding the intermediate values from starting to the ending of a point.
 
 ```javascript
 var view = new GameObject();
@@ -384,91 +308,31 @@ view.addChild(sprite1);
 var t1 = sprite1.addComponent(new Tween({ x: 480 }, 2));
 var t2 = sprite1.addComponent(new Tween({ rotation: 2 * Math.PI }, 4, { delay: 2 }));
 ```
-Tweens documentation gives you the details on how that works.
+Tween documentation can give you more details on how it works.
 ## Custom Components
-Black Engine does not attempt to provide a comprehensive solution for all,
-so to solve some of the problems you have to write their own custom components
+Black Engine does not attempt to provide a comprehensive solution for everything and to solve some problems you have to write your own custom components.
+
 ```javascript
-export default class FitViewportComponent extends Component {
+class FPSComponent extends Component  {
   constructor() {
-    super('FitViewportComponent');
-  }
-  updateLayout() {
-    if (!this.gameObject)
-      return;
-
-    let viewport = Black.instance.viewport;
-
-    this.fitIntoRect(/** @type {DisplayObject} */ (this.gameObject), viewport.size, true, 'middleCenter');
-
-    let v1 = this.gameObject.parent.globalToLocal(new Vector());
-    this.gameObject.x = v1.x;
-    this.gameObject.y = v1.y;
+    super();
+    this.txtFPS = null;
   }
 
   onAdded(){
-    this.updateLayout();
+    this.txtFPS = new TextField('FPS: 0');
+    this.txtFPS.x = 0;
+    this.txtFPS.y = 0;
+    this.gameObject.addChild(this.txtFPS);
   }
 
-  fitIntoRect(displayObject, bounds, fillRect, align) {
-    let wD = displayObject.width / displayObject.scaleX;
-    let hD = displayObject.height / displayObject.scaleY;
+  onRemoved(){
+  }
 
-    let wR = bounds.width;
-    let hR = bounds.height;
-
-    let sX = wR / wD;
-    let sY = hR / hD;
-
-    let rD = wD / hD;
-    let rR = wR / hR;
-
-    let sH = fillRect ? sY : sX;
-    let sV = fillRect ? sX : sY;
-
-    let s = rD >= rR ? sH : sV;
-    let w = wD * s;
-    let h = hD * s;
-
-    let tX = 0.0;
-    let tY = 0.0;
-
-    switch (align) {
-      case 'left':
-      case 'topLeft':
-      case 'bottomLeft':
-        tX = 0.0;
-        break;
-
-      case 'right':
-      case 'topRight':
-      case 'bottomRight':
-        tX = w - wR;
-        break;
-
-      default:
-        tX = 0.5 * (w - wR);
-    }
-    switch (align) {
-      case 'top':
-      case 'topLeft':
-      case 'topRight':
-        tY = 0.0;
-        break;
-
-      case 'bottom':
-      case 'bottomLeft':
-      case 'bottomRight':
-        tY = h - hR;
-        break;
-
-      default:
-        tY = 0.5 * (h - hR);
-    }
-    displayObject.x = bounds.x - tX;
-    displayObject.y = bounds.y - tY;
-    displayObject.scaleX = displayObject.scaleY = s;
+  onUpdate(){
+    this.txtFPS.text = 'FPS: ' + Black.instance.FPS;
   }
 }
+
 ```
-Custom Components documentation gives you the details on how that works.
+Custom Components documentation will give you details on how it works.
