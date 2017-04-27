@@ -16,37 +16,26 @@ Before you starting to write any code, create a folder for your project, and lau
 
 Installing Black in a simple way:
 
-The version used for this introduction is v1.0.0, you can find black-es5.js file on Black release page for v1.0.0. Or you can get the latest version from Black main release page.
-This file is all you need to use Black. You can freely ignore another files in the repository.
-Then create a basic HTML page, and use a
-
- ```html
-   <script src=""></script>
- ```
-tag to link the black-es5.js file that you have just downloaded. The script tag's src should be relative to your root directory where your webserver is running. Your script tag might look something like this:
-
-```html
-  <script src="black-es5.js"></script>
-```
-Next, create a basic HTML page
+Download dist/black-es5.js file on Black release page. This file is all you need to use Black. You can freely ignore other files in the repository.
+Then create a basic HTML page:
 
 ```html
 <!doctype html>
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Hello World</title>
+  <title>Hello Black</title>
 </head>
   <script src="black-es5.js"></script>
 <body>
   <script type="text/javascript">
-  // Your code goes here
+  // Your game code goes here
   </script>
 </body>
 ```
-Black constructor have three arguments `container name`, `Root Class` and `Render Type`. Supported renderers are CANVAS, DOM and WebGL (WIP);
+Black constructor takes three arguments `containerName`, `rootClass` and `renderType`. Supported renderers are CANVAS, DOM and WebGL (WIP);
 
-Lets take a look at next basic example:
+Let's take a look at next basic example:
 
 ```javascript
 class MyGame extends GameObject {
