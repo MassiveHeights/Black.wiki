@@ -80,6 +80,16 @@ Step three: Load all textures in AssetManager
 ```
 Congratulations you’ve loaded the image in assets manager;
 
+#### Load Atlas
+First of all you need to a copy of Texture Packer tool.
+Then copy entire /TexturePacker/black folder into:
+Windows C:/Program Files/CodeAndWeb/TexturePacker/bin/exporters/
+Mac Applications/TexturePacker.app/Contents/Resources/exporters/
+
+```javascript
+assets.enqueueAtlas('atlas', 'atlas.png', 'atlas.json');
+```
+
 #### Load Sound
 We should specify the sound .
 
@@ -94,7 +104,7 @@ We should specify the sound .
 ```javascript
   assets.enqueueJson('TypeJson', '/type.json');
 ```
-Congratulations you’ve loaded JSON in assets manager;
+Congratulations you’ve loaded JSON in assets manager.
 
 ## Creating and displaying a Sprite
 ```javascript
