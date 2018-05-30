@@ -1,3 +1,5 @@
+The Blacksmith 2D projects maintains multiple types of releases:
+
 # Master
 Contains active version. Mostly stable but use with caution.
 
